@@ -8,8 +8,6 @@ private:
     struct Node {
         ReturnRecord data;
         Node* next;
-        Node(const ReturnRecord& rec, Node* n = nullptr)
-            : data(rec), next(n) {}
     };
 
     Node* topNode;
@@ -19,15 +17,12 @@ public:
     ReturnStack();
     ~ReturnStack();
 
-    // Core Stack operations (LIFO)
-    void push(const ReturnRecord& record);
+    void push(ReturnRecord record);
     bool pop(ReturnRecord& removedRecord);
-    bool peek(ReturnRecord& topRecord) const;
-    bool isEmpty() const;
-    int size() const;
-
-    // Utility operations
-    void display() const;
+    bool peek(ReturnRecord& topRecord);
+    bool isEmpty();
+    int size();
+    void display();
     void clear();
 };
 
