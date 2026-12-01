@@ -22,8 +22,7 @@ CS212_Book_Club_Circulation/
 
 ### Test Member 1 (ReturnStack) Standalone
 ```bash
-g++ -std=c++17 Source_Code/ReturnStack.cpp Source_Code/test_return_stack.cpp -o test_stack
-./test_stack
+g++ -std=c++17 ReturnStack.cpp test_return_stack.cpp -o test_stack.exe; .\test_stack.exe
 ```
 
 ### Run Current Starter Menu
