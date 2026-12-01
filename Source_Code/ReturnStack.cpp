@@ -1,15 +1,20 @@
 #include "ReturnStack.h"
 #include <iostream>
-#include <iomanip>
+using namespace std;
 
-ReturnStack::ReturnStack() : topNode(nullptr), count(0) {}
+ReturnStack::ReturnStack() {
+    topNode = nullptr;
+    count = 0;
+}
 
 ReturnStack::~ReturnStack() {
     clear();
 }
 
-void ReturnStack::push(const ReturnRecord& record) {
-    Node* newNode = new Node(record, topNode);
+void ReturnStack::push(ReturnRecord record) {
+    Node* newNode = new Node;
+    newNode->data = record;
+    newNode->next = topNode;
     topNode = newNode;
     count++;
 }
@@ -27,7 +32,7 @@ bool ReturnStack::pop(ReturnRecord& removedRecord) {
     return true;
 }
 
-bool ReturnStack::peek(ReturnRecord& topRecord) const {
+bool ReturnStack::peek(ReturnRecord& topRecord) {
     if (isEmpty()) {
         return false;
     }
@@ -36,36 +41,29 @@ bool ReturnStack::peek(ReturnRecord& topRecord) const {
     return true;
 }
 
-bool ReturnStack::isEmpty() const {
+bool ReturnStack::isEmpty() {
     return topNode == nullptr;
 }
 
-int ReturnStack::size() const {
+int ReturnStack::size() {
     return count;
 }
 
-void ReturnStack::display() const {
+void ReturnStack::display() {
     if (isEmpty()) {
-        std::cout << "Recent Returns Stack is empty.\n";
+        cout << "No recent returns." << endl;
         return;
     }
 
-    std::cout << "\n--- Recent Book Returns (Top to Bottom) ---\n";
-    std::cout << std::left
-              << std::setw(12) << "Book Code"
-              << std::setw(12) << "Member ID"
-              << "Book Title\n";
-    std::cout << std::string(50, '-') << "\n";
-
+    cout << "\nRecent Book Returns (Latest First):" << endl;
     Node* current = topNode;
     while (current != nullptr) {
-        std::cout << std::left
-                  << std::setw(12) << current->data.bookCode
-                  << std::setw(12) << current->data.memberId
-                  << current->data.bookTitle << "\n";
+        cout << "Book Code: " << current->data.bookCode
+             << " | Member ID: " << current->data.memberId
+             << " | Title: " << current->data.bookTitle << endl;
         current = current->next;
     }
-    std::cout << "Total returned books in stack: " << count << "\n";
+    cout << "Total returned books: " << count << endl;
 }
 
 void ReturnStack::clear() {
