@@ -1,5 +1,4 @@
-#ifndef BOOKLIST_H
-#define BOOKLIST_H
+#pragma once
 
 #include <iostream>
 #include <string>
@@ -80,5 +79,3 @@ public:
     void loadFromFile();
     void saveToFile();
 };
-
-#endif
