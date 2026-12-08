@@ -32,10 +32,8 @@ public:
 		string newPhone = clsInputValidate::ReadString();
 
 		cout << "\nAre you sure you want to update this member? (y/n): ";
-		char confirm;
-		cin >> confirm;
 
-		if (confirm == 'y' || confirm == 'Y')
+		if (clsInputValidate::ReadYesNo())
 		{
 			members.updateMember(id, newName, newPhone);
 			members.saveToFile();

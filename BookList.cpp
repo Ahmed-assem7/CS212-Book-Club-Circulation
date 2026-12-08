@@ -35,7 +35,7 @@ void Book::displayBook()
          << " | Status: " << (available ? "Available" : "Borrowed") << endl;
 }
 
-// --- Private BST Helpers ---
+// --- Private BST & Sorting/Searching Helpers ---
 
 BookList::Node* BookList::insert(Node* node, Book b)
 {
@@ -93,21 +93,6 @@ BookList::Node* BookList::remove(Node* node, int bookId)
     return node;
 }
 
-Book* BookList::searchTitle(Node* node, const string& bookTitle)
-{
-    if (node == nullptr)
-        return nullptr;
-
-    if (node->data.getTitle() == bookTitle)
-        return &(node->data);
-
-    Book* leftResult = searchTitle(node->left, bookTitle);
-    if (leftResult != nullptr)
-        return leftResult;
-
-    return searchTitle(node->right, bookTitle);
-}
-
 void BookList::displayInOrder(Node* node)
 {
     if (node == nullptr)
@@ -116,6 +101,16 @@ void BookList::displayInOrder(Node* node)
     displayInOrder(node->left);
     node->data.displayBook();
     displayInOrder(node->right);
+}
+
+void BookList::displayPreOrderHelper(Node* node)
+{
+    if (node == nullptr)
+        return;
+
+    node->data.displayBook();
+    displayPreOrderHelper(node->left);
+    displayPreOrderHelper(node->right);
 }
 
 void BookList::displayAvailableInOrder(Node* node, bool& found)
@@ -130,6 +125,64 @@ void BookList::displayAvailableInOrder(Node* node, bool& found)
         found = true;
     }
     displayAvailableInOrder(node->right, found);
+}
+
+int BookList::countAvailable(Node* node)
+{
+    if (node == nullptr)
+        return 0;
+
+    int current = node->data.isAvailable() ? 1 : 0;
+    return current + countAvailable(node->left) + countAvailable(node->right);
+}
+
+void BookList::fillArray(Node* node, Book* arr, int& index)
+{
+    if (node == nullptr)
+        return;
+
+    fillArray(node->left, arr, index);
+    arr[index++] = node->data;
+    fillArray(node->right, arr, index);
+}
+
+// Insertion Sort by Book Title - O(n^2) worst case, O(n) nearly sorted
+void BookList::insertionSortByTitle(Book* arr, int n)
+{
+    for (int i = 1; i < n; i++)
+    {
+        Book key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j].getTitle() > key.getTitle())
+        {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+// Binary Search by Book Title on sorted array - O(log n)
+int BookList::binarySearchTitle(Book* arr, int n, const string& bookTitle)
+{
+    int left = 0;
+    int right = n - 1;
+
+    while (left <= right)
+    {
+        int mid = left + (right - left) / 2;
+        string midTitle = arr[mid].getTitle();
+
+        if (midTitle == bookTitle)
+            return arr[mid].getId();
+        else if (midTitle < bookTitle)
+            left = mid + 1;
+        else
+            right = mid - 1;
+    }
+
+    return -1;
 }
 
 void BookList::savePreOrder(Node* node, ofstream& file)
@@ -221,7 +274,22 @@ Book* BookList::searchById(int bookId)
 
 Book* BookList::searchByTitle(string bookTitle)
 {
-    return searchTitle(root, bookTitle);
+    if (count == 0)
+        return nullptr;
+
+    Book* arr = new Book[count];
+    int index = 0;
+    fillArray(root, arr, index);
+
+    insertionSortByTitle(arr, count);
+    int foundId = binarySearchTitle(arr, count, bookTitle);
+
+    delete[] arr;
+
+    if (foundId == -1)
+        return nullptr;
+
+    return searchById(foundId);
 }
 
 bool BookList::setBookAvailability(int bookId, bool status)
@@ -245,6 +313,28 @@ void BookList::displayAllBooks()
     displayInOrder(root);
 }
 
+void BookList::displayBooksSortedByTitle()
+{
+    if (count == 0)
+    {
+        cout << "No books in the list." << endl;
+        return;
+    }
+
+    Book* arr = new Book[count];
+    int index = 0;
+    fillArray(root, arr, index);
+
+    insertionSortByTitle(arr, count);
+
+    for (int i = 0; i < count; i++)
+    {
+        arr[i].displayBook();
+    }
+
+    delete[] arr;
+}
+
 void BookList::displayAvailableBooks()
 {
     bool found = false;
@@ -253,9 +343,29 @@ void BookList::displayAvailableBooks()
         cout << "No available books." << endl;
 }
 
+void BookList::displayPreOrder()
+{
+    if (root == nullptr)
+    {
+        cout << "No books in the list." << endl;
+        return;
+    }
+    displayPreOrderHelper(root);
+}
+
 int BookList::getCount()
 {
     return count;
+}
+
+int BookList::getAvailableCount()
+{
+    return countAvailable(root);
+}
+
+int BookList::getBorrowedCount()
+{
+    return count - countAvailable(root);
 }
 
 void BookList::loadFromFile()

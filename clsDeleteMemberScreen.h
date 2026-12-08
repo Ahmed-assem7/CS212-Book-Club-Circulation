@@ -2,13 +2,15 @@
 #include <iostream>
 #include "clsInputValidate.h"
 #include "MemberList.h"
+#include "BorrowQueue.h"
+#include "TransactionHistory.h"
 
 using namespace std;
 
 class clsDeleteMemberScreen
 {
 public:
-	static void ShowDeleteMemberScreen(MemberList& members)
+	static void ShowDeleteMemberScreen(MemberList& members, BorrowQueue& borrowQueue, TransactionHistory& history)
 	{
 		cout << "==========================================================\n";
 		cout << "\t\tDelete Member Screen\n";
@@ -24,12 +26,22 @@ public:
 			return;
 		}
 
+		if (history.hasActiveBorrow(id))
+		{
+			cout << "\nCannot delete member: This member still has a borrowed book.\n";
+			return;
+		}
+
+		if (borrowQueue.hasPendingRequestForMember(id))
+		{
+			cout << "\nCannot delete member: This member has a pending borrow request.\n";
+			return;
+		}
+
 		cout << "\nMember: " << found->name << " | Phone: " << found->phone << "\n";
 		cout << "Are you sure you want to delete this member? (y/n): ";
-		char confirm;
-		cin >> confirm;
 
-		if (confirm == 'y' || confirm == 'Y')
+		if (clsInputValidate::ReadYesNo())
 		{
 			members.deleteMember(id);
 			members.saveToFile();

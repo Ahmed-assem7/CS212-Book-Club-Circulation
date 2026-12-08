@@ -10,7 +10,7 @@ class clsRegisterNewMemberScreen
 public:
 	static void ShowRegisterNewMemberScreen(MemberList& members)
 	{
-		char answer = 'y';
+		bool addMore = true;
 
 		do {
 			system("cls");
@@ -21,12 +21,12 @@ public:
 			Member m;
 
 			cout << "\nEnter Member ID: ";
-			m.id = clsInputValidate::ReadIntNumber();
+			m.id = clsInputValidate::ReadPositiveIntNumber();
 
 			while (members.searchMember(m.id) != nullptr)
 			{
 				cout << "This ID already exists. Please enter another ID: ";
-				m.id = clsInputValidate::ReadIntNumber();
+				m.id = clsInputValidate::ReadPositiveIntNumber();
 			}
 
 			cout << "Enter Member Name: ";
@@ -46,8 +46,8 @@ public:
 			}
 
 			cout << "\nDo you want to add another member? (y/n): ";
-			cin >> answer;
+			addMore = clsInputValidate::ReadYesNo();
 
-		} while (answer == 'y' || answer == 'Y');
+		} while (addMore);
 	}
 };

@@ -146,12 +146,17 @@ void MemberList::loadFromFile() {
             continue;
         }
 
-        Member m;
-        m.id = stoi(idStr);
-        m.name = name;
-        m.phone = phone.empty() ? "N/A" : phone;
+        try {
+            Member m;
+            m.id = stoi(idStr);
+            m.name = name;
+            m.phone = phone.empty() ? "N/A" : phone;
 
-        addMember(m);
+            addMember(m);
+        }
+        catch (...) {
+            continue;
+        }
     }
 
     file.close();

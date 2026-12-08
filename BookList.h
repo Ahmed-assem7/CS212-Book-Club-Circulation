@@ -49,9 +49,13 @@ private:
     Node* insert(Node* node, Book b);
     Node* remove(Node* node, int bookId);
     Node* findMin(Node* node);
-    Book* searchTitle(Node* node, const string& bookTitle);
     void displayInOrder(Node* node);
+    void displayPreOrderHelper(Node* node);
     void displayAvailableInOrder(Node* node, bool& found);
+    int countAvailable(Node* node);
+    void fillArray(Node* node, Book* arr, int& index);
+    void insertionSortByTitle(Book* arr, int n);
+    int binarySearchTitle(Book* arr, int n, const string& bookTitle);
     void savePreOrder(Node* node, ofstream& file);
     void clear(Node* node);
 
@@ -66,8 +70,12 @@ public:
     Book* searchByTitle(string bookTitle);
     bool setBookAvailability(int bookId, bool status);
     void displayAllBooks();
+    void displayBooksSortedByTitle();
     void displayAvailableBooks();
+    void displayPreOrder();
     int getCount();
+    int getAvailableCount();
+    int getBorrowedCount();
 
     void loadFromFile();
     void saveToFile();

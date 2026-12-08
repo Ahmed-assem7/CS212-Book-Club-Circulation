@@ -3,6 +3,7 @@
 #include <string>
 #include "clsInputValidate.h"
 #include "BookList.h"
+#include "BorrowQueue.h"
 
 using namespace std;
 
@@ -16,8 +17,10 @@ private:
 		eSearchById = 4,
 		eSearchByTitle = 5,
 		eDisplayAllBooks = 6,
-		eDisplayAvailableBooks = 7,
-		eMainMenu = 8
+		eDisplaySortedByTitle = 7,
+		eDisplayAvailableBooks = 8,
+		eDisplayPreOrder = 9,
+		eMainMenu = 10
 	};
 
 	static void _ShowScreenHeader(const string& title)
@@ -38,7 +41,13 @@ private:
 		_ShowScreenHeader("Add Book Screen");
 
 		cout << "\nEnter Book ID: ";
-		int id = clsInputValidate::ReadIntNumber();
+		int id = clsInputValidate::ReadPositiveIntNumber();
+
+		while (bookList.searchById(id) != nullptr)
+		{
+			cout << "This Book ID already exists. Enter another ID: ";
+			id = clsInputValidate::ReadPositiveIntNumber();
+		}
 
 		cout << "Enter Book Title: ";
 		string title = clsInputValidate::ReadString();
@@ -52,7 +61,7 @@ private:
 		}
 		else
 		{
-			cout << "\nFailed: A book with this ID already exists.\n";
+			cout << "\nFailed to add book.\n";
 		}
 	}
 
@@ -63,36 +72,72 @@ private:
 		cout << "\nEnter Book ID to update: ";
 		int id = clsInputValidate::ReadIntNumber();
 
-		cout << "Enter New Title: ";
+		Book* found = bookList.searchById(id);
+		if (found == nullptr)
+		{
+			cout << "\nBook not found.\n";
+			return;
+		}
+
+		cout << "\nCurrent: ";
+		found->displayBook();
+
+		cout << "\nEnter New Title: ";
 		string newTitle = clsInputValidate::ReadString();
 
 		cout << "Enter New Author: ";
 		string newAuthor = clsInputValidate::ReadString();
 
-		if (bookList.updateBook(id, newTitle, newAuthor))
+		cout << "\nAre you sure you want to update this book? (y/n): ";
+		if (clsInputValidate::ReadYesNo())
 		{
+			bookList.updateBook(id, newTitle, newAuthor);
 			cout << "\nBook updated successfully.\n";
 		}
 		else
 		{
-			cout << "\nBook not found.\n";
+			cout << "\nUpdate cancelled.\n";
 		}
 	}
 
-	static void _ShowRemoveBookScreen(BookList& bookList)
+	static void _ShowRemoveBookScreen(BookList& bookList, BorrowQueue& borrowQueue)
 	{
 		_ShowScreenHeader("Remove Book Screen");
 
 		cout << "\nEnter Book ID to remove: ";
 		int id = clsInputValidate::ReadIntNumber();
 
-		if (bookList.removeBook(id))
+		Book* found = bookList.searchById(id);
+		if (found == nullptr)
 		{
+			cout << "\nBook not found.\n";
+			return;
+		}
+
+		if (!found->isAvailable())
+		{
+			cout << "\nCannot remove book: This book is currently borrowed.\n";
+			return;
+		}
+
+		if (borrowQueue.hasPendingRequestForBook(id))
+		{
+			cout << "\nCannot remove book: There is a pending borrow request for this book.\n";
+			return;
+		}
+
+		cout << "\n";
+		found->displayBook();
+		cout << "\nAre you sure you want to remove this book? (y/n): ";
+
+		if (clsInputValidate::ReadYesNo())
+		{
+			bookList.removeBook(id);
 			cout << "\nBook removed successfully.\n";
 		}
 		else
 		{
-			cout << "\nBook not found.\n";
+			cout << "\nRemoval cancelled.\n";
 		}
 	}
 
@@ -117,9 +162,9 @@ private:
 
 	static void _ShowSearchByTitleScreen(BookList& bookList)
 	{
-		_ShowScreenHeader("Search Book by Title Screen");
+		_ShowScreenHeader("Search Book by Title");
 
-		cout << "\nEnter Book Title: ";
+		cout << "\nEnter Exact Book Title: ";
 		string title = clsInputValidate::ReadString();
 
 		Book* found = bookList.searchByTitle(title);
@@ -136,26 +181,40 @@ private:
 
 	static void _ShowDisplayAllBooksScreen(BookList& bookList)
 	{
-		_ShowScreenHeader("Display All Books Screen");
+		_ShowScreenHeader("All Books (Sorted by ID)");
 		cout << "\n";
 		bookList.displayAllBooks();
 	}
 
+	static void _ShowDisplaySortedByTitleScreen(BookList& bookList)
+	{
+		_ShowScreenHeader("All Books (Sorted by Title)");
+		cout << "\n";
+		bookList.displayBooksSortedByTitle();
+	}
+
 	static void _ShowDisplayAvailableBooksScreen(BookList& bookList)
 	{
-		_ShowScreenHeader("Display Available Books Screen");
+		_ShowScreenHeader("Available Books");
 		cout << "\n";
 		bookList.displayAvailableBooks();
 	}
 
+	static void _ShowDisplayPreOrderScreen(BookList& bookList)
+	{
+		_ShowScreenHeader("Books (Pre-Order Traversal)");
+		cout << "\n";
+		bookList.displayPreOrder();
+	}
+
 	static short _ReadBookManagementMenuOption()
 	{
-		cout << "Choose what do you want to do? [1 to 8]? ";
-		return clsInputValidate::ReadShortNumberBetween(1, 8);
+		cout << "Choose what do you want to do? [1 to 10]? ";
+		return clsInputValidate::ReadShortNumberBetween(1, 10);
 	}
 
 public:
-	static void ShowBookManegementMenue(BookList& bookList)
+	static void ShowBookManegementMenue(BookList& bookList, BorrowQueue& borrowQueue)
 	{
 		short choice = 0;
 
@@ -170,9 +229,11 @@ public:
 			cout << "\t[3] Remove Book.\n";
 			cout << "\t[4] Search Book by ID.\n";
 			cout << "\t[5] Search Book by Title.\n";
-			cout << "\t[6] Display All Books.\n";
-			cout << "\t[7] Display Available Books.\n";
-			cout << "\t[8] Main Menu.\n";
+			cout << "\t[6] Display All Books (By ID).\n";
+			cout << "\t[7] Display All Books (By Title).\n";
+			cout << "\t[8] Display Available Books.\n";
+			cout << "\t[9] Display Books (Pre-Order).\n";
+			cout << "\t[10] Main Menu.\n";
 			cout << "==========================================================\n";
 
 			choice = _ReadBookManagementMenuOption();
@@ -193,7 +254,7 @@ public:
 
 			case eRemoveBook:
 				system("cls");
-				_ShowRemoveBookScreen(bookList);
+				_ShowRemoveBookScreen(bookList, borrowQueue);
 				_GoBackToBookManagementMenu();
 				break;
 
@@ -215,9 +276,21 @@ public:
 				_GoBackToBookManagementMenu();
 				break;
 
+			case eDisplaySortedByTitle:
+				system("cls");
+				_ShowDisplaySortedByTitleScreen(bookList);
+				_GoBackToBookManagementMenu();
+				break;
+
 			case eDisplayAvailableBooks:
 				system("cls");
 				_ShowDisplayAvailableBooksScreen(bookList);
+				_GoBackToBookManagementMenu();
+				break;
+
+			case eDisplayPreOrder:
+				system("cls");
+				_ShowDisplayPreOrderScreen(bookList);
 				_GoBackToBookManagementMenu();
 				break;
 
