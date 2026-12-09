@@ -17,7 +17,7 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 | **Borrowing Queue** | Linked FIFO Queue | `BorrowQueue.h` | Processes pending borrowing requests in First-In, First-Out order (`enqueue`, `dequeue`, `front`, `isEmpty`, `size`). |
 | **Return Stack** | Linked LIFO Stack | `ReturnStack.h` | Tracks recently returned books waiting to be reshelved in Last-In, First-Out order (`push`, `pop`, `peek`, `isEmpty`, `size`). |
 | **Transaction Log** | Singly Linked List | `TransactionHistory.h` | Records every borrow and return event for member/book filtering and circulation analytics. |
-| **Sorting & Searching** | Insertion Sort + Binary Search | `BookList.cpp` | Sorts catalog books alphabetically by title ($O(n^2)$) and locates exact titles via Binary Search ($O(\log n)$). |
+| **Sorting & Searching** | Insertion Sort + Binary Search | `BookList.cpp` | Sorts catalog books alphabetically by title (`O(n^2)`) and locates exact titles via Binary Search (`O(log n)`). |
 
 ---
 
@@ -35,15 +35,53 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 
 ## How to Compile and Run
 
-### Option 1: Using `g++` (Command Prompt / PowerShell)
+### Option 1: Using g++ (Command Prompt / PowerShell)
+
 Open a terminal in the project root folder and run:
 
-```powershell
-g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
-.\book_club.exe# Book_Club_System
-Option 2: Using Visual Studio
-Open Book Club.sln (or create a C++ Console Project and add all .cpp and .h files).
+    g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
+    .\book_club.exe
 
-Make sure Book Club.cpp, MemberList.cpp, and BookList.cpp are included in the project build.
+### Option 2: Using Visual Studio
 
-Build and run with Ctrl + F5 (Start Without Debugging).
+1. Open `Book Club.sln`.
+2. Ensure `Book Club.cpp`, `MemberList.cpp`, and `BookList.cpp` are included in the build.
+3. Press **Ctrl + F5** (Start Without Debugging) to compile and run.
+
+---
+
+## Repository Structure
+
+    CS212-Book-Club-Circulation/
+    ├── README.md
+    ├── Book Club.cpp
+    ├── Book Club.sln / Book Club.vcxproj / Book Club.vcxproj.filters
+    ├── clsInputValidate.h
+    ├── clsMainScreen.h
+    ├── clsEndScreen.h
+    ├── MemberList.h / MemberList.cpp
+    ├── BookList.h / BookList.cpp
+    ├── BorrowQueue.h
+    ├── ReturnStack.h
+    ├── TransactionHistory.h
+    ├── cls*Screen.h          # Console menu screens
+    ├── Members.txt           # Sample member data
+    ├── Books.txt             # Sample book catalog
+    ├── Report/               # Final CS212 Project Report (PDF/DOCX)
+    ├── Screenshots/          # Annotated execution screenshots
+    └── Tests/                # Test cases and sample data
+
+---
+
+## Team Members
+
+**Practical Section:** `[Add Section Number]`
+
+| # | Name | University ID | Role |
+| :--- | :--- | :--- | :--- |
+| 1 | Ahmed Assem | 200067671 | System Integration, Queue/Stack/History, Sorting & GitHub |
+| 2 | `[Member 2 Name]` | `[ID]` | `[Assigned Role]` |
+| 3 | `[Member 3 Name]` | `[ID]` | `[Assigned Role]` |
+| 4 | `[Member 4 Name]` | `[ID]` | `[Assigned Role]` |
+| 5 | `[Member 5 Name]` | `[ID]` | `[Assigned Role]` |
+| 6 | `[Member 6 Name]` | `[ID]` | `[Assigned Role]` |
