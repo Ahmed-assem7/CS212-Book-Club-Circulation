@@ -3,6 +3,7 @@
 **Course:** CS212 – Data Structures  
 **College:** College of Information Technology, Misr University for Science and Technology (MUST)  
 **Semester:** Fall 2026–2027  
+**Group:** 55 (Sections I1 & I2)  
 
 A menu-driven C++ console application for managing a book club's catalog, registered members, borrowing requests, book returns, transaction logs, and circulation statistics. All core data structures and sorting/searching algorithms are implemented manually from scratch without STL containers (`std::stack`, `std::queue`, `std::list`, or `std::map`).
 
@@ -40,7 +41,7 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 Open a terminal in the project root folder and run:
 
     g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
-    .\book_club.exe
+    .ook_club.exe
 
 ### Option 2: Using Visual Studio
 
@@ -75,13 +76,13 @@ Open a terminal in the project root folder and run:
 
 ## Team Members
 
-**Practical Section:** `[Add Section Number]`
+**Group:** 55 | **Practical Sections:** I1 & I2
 
-| # | Name | University ID | Role |
-| :--- | :--- | :--- | :--- |
-| 1 | Ahmed Assem | 200067671 | System Integration, Queue/Stack/History, Sorting & GitHub |
-| 2 | `[Member 2 Name]` | `[ID]` | `[Assigned Role]` |
-| 3 | `[Member 3 Name]` | `[ID]` | `[Assigned Role]` |
-| 4 | `[Member 4 Name]` | `[ID]` | `[Assigned Role]` |
-| 5 | `[Member 5 Name]` | `[ID]` | `[Assigned Role]` |
-| 6 | `[Member 6 Name]` | `[ID]` | `[Assigned Role]` |
+| # | Name | University ID | Section | Role |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Ahmed Assem AboBakr Mohamed Ahmed | 200067671 | I1 | System Integration, FIFO Queue, LIFO Stack, Transaction History, Sorting/Searching & GitHub |
+| 2 | Hisham Moustafa Abo-Ria Abo-Elftouh Albitar | 200065417 | I1 | Binary Search Tree (`BookList`), 3-Case Deletion, Tree Traversals & Book Persistence |
+| 3 | Ziad Ahmed Mohamed Fayed | 200072139 | I2 | Singly Linked List (`MemberList`), Member CRUD Operations & Member Persistence |
+| 4 | Marwan Mohamed Mousa Mousa Gabr | 200080503 | I2 | Console Menu Architecture (`clsMainScreen`, Book/Member Screens) & Input Validation |
+| 5 | Ali Ahmed Ali Zaki | 200084030 | I2 | Borrowing/Return Workflow Screens, Transaction Filtering & System Statistics |
+| 6 | Seif Mohamed Ahmed Abdelhamid Eid | 200087973 | I2 | Black-Box Testing (`Tests/test_cases.md`), Boundary Verification, Big-O Analysis & Documentation |
