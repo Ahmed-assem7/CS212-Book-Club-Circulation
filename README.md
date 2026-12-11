@@ -40,8 +40,10 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 
 Open a terminal in the project root folder and run:
 
-    g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
-    .\book_club.exe
+```powershell
+g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
+.\book_club.exe
+```
 
 ### Option 2: Using Visual Studio
 
@@ -53,24 +55,26 @@ Open a terminal in the project root folder and run:
 
 ## Repository Structure
 
-    CS212-Book-Club-Circulation/
-    ├── README.md
-    ├── Book Club.cpp
-    ├── Book Club.sln / Book Club.vcxproj / Book Club.vcxproj.filters
-    ├── clsInputValidate.h
-    ├── clsMainScreen.h
-    ├── clsEndScreen.h
-    ├── MemberList.h / MemberList.cpp
-    ├── BookList.h / BookList.cpp
-    ├── BorrowQueue.h
-    ├── ReturnStack.h
-    ├── TransactionHistory.h
-    ├── cls*Screen.h          # Console menu screens
-    ├── Members.txt           # Sample member data
-    ├── Books.txt             # Sample book catalog
-    ├── Report/               # Final CS212 Project Report (PDF/DOCX)
-    ├── Screenshots/          # Annotated execution screenshots
-    └── Tests/                # Test cases and sample data
+```text
+CS212-Book-Club-Circulation/
+├── README.md
+├── Book Club.cpp
+├── Book Club.sln / Book Club.vcxproj / Book Club.vcxproj.filters
+├── clsInputValidate.h
+├── clsMainScreen.h
+├── clsEndScreen.h
+├── MemberList.h / MemberList.cpp
+├── BookList.h / BookList.cpp
+├── BorrowQueue.h
+├── ReturnStack.h
+├── TransactionHistory.h
+├── cls*Screen.h          # Console menu screens
+├── Members.txt           # Sample member data
+├── Books.txt             # Sample book catalog
+├── Report/               # Final CS212 Project Report (PDF/DOCX)
+├── Screenshots/          # Annotated execution screenshots
+└── Tests/                # Test cases and sample data
+```
 
 ---
 
