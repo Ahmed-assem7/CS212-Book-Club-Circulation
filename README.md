@@ -40,8 +40,8 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 
 Open a terminal in the project root folder and run:
 
-  g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
-.\book_club.exe
+    g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
+    .\book_club.exe
 
 ### Option 2: Using Visual Studio
 
