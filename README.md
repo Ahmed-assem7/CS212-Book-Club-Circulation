@@ -18,7 +18,7 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 | **Borrowing Queue** | Circular Array FIFO Queue | `BorrowQueue.h` | Processes pending borrowing requests in First-In, First-Out order (`enqueue`, `dequeue`, `front`, `isEmpty`, `isFull`, `size`). |
 | **Return Stack** | Array-Based LIFO Stack | `ReturnStack.h` | Tracks recently returned books waiting to be reshelved in Last-In, First-Out order (`push`, `pop`, `peek`, `isEmpty`, `isFull`, `size`). |
 | **Transaction Log** | Singly Linked List | `TransactionHistory.h` | Records every borrow and return event (`head` & `tail` pointers) for member/book filtering and circulation analytics. |
-| **Sorting & Searching** | Insertion Sort + Binary Search | `BookList.cpp` | Sorts catalog books alphabetically by title (`O(n^2)`) and locates exact titles via Binary Search (`O(log n)`). |
+| **Sorting & Searching** | Insertion Sort + Binary Search | `BookList.cpp` | Sorts catalog books alphabetically by title ($O(n^2)$) and locates exact titles via Binary Search ($O(\log n)$). |
 
 ---
 
@@ -36,17 +36,14 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 
 ## How to Compile and Run
 
-### Option 1: Using g++ (Command Prompt / PowerShell)
-
+### Option 1: Using `g++` (Command Prompt / PowerShell)
 Open a terminal in the project root folder and run:
-
-```powershell
+```bash
 g++ -std=c++17 -Wall -Wextra "Book Club.cpp" MemberList.cpp BookList.cpp -o book_club.exe
-.\book_club.exe
+./book_club.exe
 ```
 
 ### Option 2: Using Visual Studio
-
 1. Open `Book Club.sln`.
 2. Ensure `Book Club.cpp`, `MemberList.cpp`, and `BookList.cpp` are included in the build.
 3. Press **Ctrl + F5** (Start Without Debugging) to compile and run.
@@ -84,15 +81,15 @@ CS212-Book-Club-Circulation/
 
 ---
 
-## Team Members
+## Team Members & Contributions
 
 **Group:** 55 | **Practical Sections:** I1 & I2
 
-| # | Name | University ID | Section | Role |
+| # | Name | University ID | Section | Assigned Data Structure & Applications |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Ahmed Assem AboBakr Mohamed Ahmed | 200067671 | I1 | System Integration, Circular Array Queue, Array Stack, Transaction History, Sorting/Searching & GitHub |
-| 2 | Hisham Moustafa Abo-Ria Abo-Elftouh Albitar | 200065417 | I1 | Binary Search Tree (`BookList`), 3-Case Deletion, Tree Traversals & Book Persistence |
-| 3 | Ziad Ahmed Mohamed Fayed | 200072139 | I2 | Singly Linked List (`MemberList`), Member CRUD Operations & Member Persistence |
-| 4 | Marwan Mohamed Mousa Mousa Gabr | 200080503 | I2 | Console Menu Architecture (`clsMainScreen`, Modular Book/Member Screens) & Input Validation |
-| 5 | Ali Ahmed Ali Zaki | 200084030 | I2 | Modular Borrowing/Return Screens, Transaction Filtering & System Statistics |
-| 6 | Seif Mohamed Ahmed Abdelhamid Eid | 200087973 | I2 | Black-Box Testing (`Tests/test_cases.md`), Boundary Verification, Big-O Analysis & Documentation |
+| 1 | **Ahmed Assem AboBakr Mohamed Ahmed** | `200067671` | I1 | **Circular Array FIFO Queue (`BorrowQueue.h`) & Borrowing Requests:** Circular queue operations, `Requests.txt` persistence, Borrowing Requests UI screens, system integration (`Global.h`, `clsMainScreen.h`), and GitHub repository. |
+| 2 | **Hisham Moustafa Abo-Ria Abo-Elftouh Albitar** | `200065417` | I1 | **Binary Search Tree (`BookList.h/.cpp`), Book Management & System Statistics:** BST insertion, 3-case deletion, recursive traversals, `Books.txt` persistence, Book Management CRUD screens, and live catalog statistics. |
+| 3 | **Ziad Ahmed Mohamed Fayed** | `200072139` | I2 | **Binary Search Tree (`BookList.h/.cpp`), Book Management & System Statistics:** BST search/traversals, Insertion Sort & Binary Search by title, Book Management search/display screens, and `clsSystemStatisticsScreen.h`. |
+| 4 | **Marwan Mohamed Mousa Mousa Gabr** | `200080503` | I2 | **Singly Linked List (`MemberList.h/.cpp`), Member Management & Transaction History:** Pointer-based `MemberList`, `Members.txt` persistence, Member Management UI screens, `clsInputValidate.h`, and Transaction History workflows. |
+| 5 | **Ali Ahmed Ali Zaki** | `200084030` | I2 | **Singly Linked List (`TransactionHistory.h`), Transaction History & Member Management:** `head`/`tail` linked transaction log, member/book filtering, popularity scans, `Transactions.txt` persistence, and Transaction History UI screens. |
+| 6 | **Seif Mohamed Ahmed Abdelhamid Eid** | `200087973` | I2 | **Array-Based LIFO Stack (`ReturnStack.h`) & Return Book:** LIFO return stack (`push`, `pop`, `peek`), `Returns.txt` persistence, Return Book & Reshelving UI screens, black-box testing (`Tests/test_cases.md`), and report assembly. |
