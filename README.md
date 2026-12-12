@@ -15,9 +15,9 @@ A menu-driven C++ console application for managing a book club's catalog, regist
 | :--- | :--- | :--- | :--- |
 | **Members** | Singly Linked List | `MemberList.h`, `MemberList.cpp` | Stores member records with insert, delete, search, update, and traversal. |
 | **Book Catalog** | Binary Search Tree (BST) | `BookList.h`, `BookList.cpp` | Organizes books by unique Book ID for fast lookup, 3-case deletion, In-Order display (sorted by ID), Pre-Order display/saving, and Post-Order cleanup. |
-| **Borrowing Queue** | Linked FIFO Queue | `BorrowQueue.h` | Processes pending borrowing requests in First-In, First-Out order (`enqueue`, `dequeue`, `front`, `isEmpty`, `size`). |
-| **Return Stack** | Linked LIFO Stack | `ReturnStack.h` | Tracks recently returned books waiting to be reshelved in Last-In, First-Out order (`push`, `pop`, `peek`, `isEmpty`, `size`). |
-| **Transaction Log** | Singly Linked List | `TransactionHistory.h` | Records every borrow and return event for member/book filtering and circulation analytics. |
+| **Borrowing Queue** | Circular Array FIFO Queue | `BorrowQueue.h` | Processes pending borrowing requests in First-In, First-Out order (`enqueue`, `dequeue`, `front`, `isEmpty`, `isFull`, `size`). |
+| **Return Stack** | Array-Based LIFO Stack | `ReturnStack.h` | Tracks recently returned books waiting to be reshelved in Last-In, First-Out order (`push`, `pop`, `peek`, `isEmpty`, `isFull`, `size`). |
+| **Transaction Log** | Singly Linked List | `TransactionHistory.h` | Records every borrow and return event (`head` & `tail` pointers) for member/book filtering and circulation analytics. |
 | **Sorting & Searching** | Insertion Sort + Binary Search | `BookList.cpp` | Sorts catalog books alphabetically by title (`O(n^2)`) and locates exact titles via Binary Search (`O(log n)`). |
 
 ---
@@ -60,15 +60,21 @@ CS212-Book-Club-Circulation/
 ├── README.md
 ├── Book Club.cpp
 ├── Book Club.sln / Book Club.vcxproj / Book Club.vcxproj.filters
+├── Global.h
 ├── clsInputValidate.h
 ├── clsMainScreen.h
 ├── clsEndScreen.h
+├── clsSystemStatisticsScreen.h
 ├── MemberList.h / MemberList.cpp
+├── clsMemberManagementScreen.h & Member Sub-Screens (6 files)
 ├── BookList.h / BookList.cpp
+├── clsBookManagementScreen.h & Book Sub-Screens (9 files)
 ├── BorrowQueue.h
+├── clsBorrowingRequestsScreen.h & Queue Sub-Screens (4 files)
 ├── ReturnStack.h
+├── clsReturnBooksScreen.h & Return Sub-Screens (4 files)
 ├── TransactionHistory.h
-├── cls*Screen.h          # Console menu screens
+├── clsTransactionHistoryScreen.h & History Sub-Screens (3 files)
 ├── Members.txt           # Sample member data
 ├── Books.txt             # Sample book catalog
 ├── Report/               # Final CS212 Project Report (PDF/DOCX)
@@ -84,9 +90,9 @@ CS212-Book-Club-Circulation/
 
 | # | Name | University ID | Section | Role |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Ahmed Assem AboBakr Mohamed Ahmed | 200067671 | I1 | System Integration, FIFO Queue, LIFO Stack, Transaction History, Sorting/Searching & GitHub |
+| 1 | Ahmed Assem AboBakr Mohamed Ahmed | 200067671 | I1 | System Integration, Circular Array Queue, Array Stack, Transaction History, Sorting/Searching & GitHub |
 | 2 | Hisham Moustafa Abo-Ria Abo-Elftouh Albitar | 200065417 | I1 | Binary Search Tree (`BookList`), 3-Case Deletion, Tree Traversals & Book Persistence |
 | 3 | Ziad Ahmed Mohamed Fayed | 200072139 | I2 | Singly Linked List (`MemberList`), Member CRUD Operations & Member Persistence |
-| 4 | Marwan Mohamed Mousa Mousa Gabr | 200080503 | I2 | Console Menu Architecture (`clsMainScreen`, Book/Member Screens) & Input Validation |
-| 5 | Ali Ahmed Ali Zaki | 200084030 | I2 | Borrowing/Return Workflow Screens, Transaction Filtering & System Statistics |
+| 4 | Marwan Mohamed Mousa Mousa Gabr | 200080503 | I2 | Console Menu Architecture (`clsMainScreen`, Modular Book/Member Screens) & Input Validation |
+| 5 | Ali Ahmed Ali Zaki | 200084030 | I2 | Modular Borrowing/Return Screens, Transaction Filtering & System Statistics |
 | 6 | Seif Mohamed Ahmed Abdelhamid Eid | 200087973 | I2 | Black-Box Testing (`Tests/test_cases.md`), Boundary Verification, Big-O Analysis & Documentation |
