@@ -70,7 +70,7 @@ public:
 
 			int id = _ReadMemberID();
 
-			Member* found = _FindMember(id);
+			_FindMember(id);
 
 			searchMore = _SearchMoreOrNot();
 
