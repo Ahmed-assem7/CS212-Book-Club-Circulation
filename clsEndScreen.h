@@ -17,7 +17,7 @@ public :
 		cout << "\n\n\nThank You For Using \n";
 		cout << "BOOK CLUB CIRCULATION SYSTEM \n\n";
 
-		cout << "GOOD BYE :-)";
+		cout << "GOOD BYE :-)\n\n\n";
 	}
 };
 

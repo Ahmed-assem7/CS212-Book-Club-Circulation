@@ -138,6 +138,27 @@
   <ItemGroup>
     <ClInclude Include="BookList.h" />
     <ClInclude Include="BorrowQueue.h" />
+    <ClInclude Include="clsAddBookScreen.h" />
+    <ClInclude Include="clsDisplayAllBooksScreen.h" />
+    <ClInclude Include="clsDisplayAllBooksSortedByTittleScreen.h" />
+    <ClInclude Include="clsDisplayAllReturnedBooksScreen.h" />
+    <ClInclude Include="clsDisplayAllTransactionsScreen.h" />
+    <ClInclude Include="clsDisplayAvilableBooksScreen.h" />
+    <ClInclude Include="clsReshelveLatestBookScreen.h" />
+    <ClInclude Include="clsReturnABookScreen.h" />
+    <ClInclude Include="clsSearchTransactionsByBookIDScreen.h" />
+    <ClInclude Include="clsSearchTransactionsByMemberIDScreen.h" />
+    <ClInclude Include="clsViewLastReturnedBookScreen.h" />
+    <ClInclude Include="clsViewNextRequestScreen.h" />
+    <ClInclude Include="clsPreOrderDisplayOfBooksScreen.h" />
+    <ClInclude Include="clsProcessNextRequestScreen.h" />
+    <ClInclude Include="clsRemoveBookScreen.h" />
+    <ClInclude Include="clsSearchBookByIdScreen.h" />
+    <ClInclude Include="clsSearchBookByTitleScreen.h" />
+    <ClInclude Include="clsSubmitRequestScreen.h" />
+    <ClInclude Include="clsUpdateBookScreen.h" />
+    <ClInclude Include="clsViewPendingRequestsQueue.h" />
+    <ClInclude Include="Global.h" />
     <ClInclude Include="MemberList.h" />
     <ClInclude Include="ReturnStack.h" />
     <ClInclude Include="TransactionHistory.h" />
@@ -150,7 +171,7 @@
     <ClInclude Include="clsMainScreen.h" />
     <ClInclude Include="clsMemberManagementScreen.h" />
     <ClInclude Include="clsRegisterNewMemberScreen.h" />
-    <ClInclude Include="clsReturnBookScreen.h" />
+    <ClInclude Include="clsReturnBooksScreen.h" />
     <ClInclude Include="clsSearchMemberScreen.h" />
     <ClInclude Include="clsSystemStatisticsScreen.h" />
     <ClInclude Include="clsTotalMembersScreen.h" />

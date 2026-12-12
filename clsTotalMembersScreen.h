@@ -1,13 +1,14 @@
 #pragma once
 #include <iostream>
-#include "MemberList.h"
+#include "Global.h"
+
 
 using namespace std;
 
 class clsTotalMembersScreen
 {
 public:
-	static void ShowTotalMembersScreen(MemberList& members)
+	static void ShowTotalMembersScreen()
 	{
 		cout << "==========================================================\n";
 		cout << "\t\tTotal Members Screen\n";

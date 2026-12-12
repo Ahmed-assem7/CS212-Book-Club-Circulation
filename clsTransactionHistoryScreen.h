@@ -2,16 +2,21 @@
 #include <iostream>
 #include <string>
 #include "clsInputValidate.h"
-#include "TransactionHistory.h"
+#include "clsDisplayAllTransactionsScreen.h"
+#include "clsSearchTransactionsByMemberIDScreen.h"
+#include "clsSearchTransactionsByBookIDScreen.h"
+
+#include "Global.h"
+
 using namespace std;
 
 class clsTransactionHistoryScreen
 {
 private:
-	enum enHistoryMenuOptions {
-		eDisplayAll = 1,
-		eSearchByMember = 2,
-		eSearchByBook = 3,
+	enum enTransactionHistoryMenueOptions {
+		eDisplayAllTransactions = 1,
+		eSearchTransactionsByMemberID = 2,
+		eSearchTransactionsByBookID = 3,
 		eMainMenu = 4
 	};
 
@@ -26,15 +31,56 @@ private:
 	{
 		cout << "\n\nPress any key to go back to Transaction History Menu...";
 		system("pause>0");
+		ShowTransactionHistoryMenueScreen();
+	}
+
+
+	static short _ReadTransactionHistoryMenueOption()
+	{
+		short choice = 0;
+		cout << "Choose what do you want to do? [1 to 4]? ";
+		choice = clsInputValidate::ReadShortNumberBetween(1, 4);
+		return choice;
+	}
+
+	static void _PerformTransactionHistoryMenue(enTransactionHistoryMenueOptions TransactionHistoryMenueOption)
+	{
+		switch (TransactionHistoryMenueOption)
+		{
+		case eDisplayAllTransactions:
+			system("cls");
+			clsDisplayAllTransactionsScreen::ShowDisplayAllTransactionsScreen();
+			_GoBackToHistoryMenu();
+			break;
+
+		case eSearchTransactionsByMemberID:
+		{
+			system("cls");
+			clsSearchTransactionsByMemberIDScreen::ShowSearchTransactionsByMemberIDScreen();
+			_GoBackToHistoryMenu();
+			break;
+		}
+
+		case eSearchTransactionsByBookID:
+		{
+			system("cls");
+			clsSearchTransactionsByBookIDScreen::ShowSearchTransactionsByBookIDScreen();
+			_GoBackToHistoryMenu();
+			break;
+		}
+
+		case eMainMenu:
+		{
+
+		}
+
+		}
 	}
 
 public:
-	static void ShowTransactionHistoryScreen(TransactionHistory& history)
+	static void ShowTransactionHistoryMenueScreen()
 	{
-		short choice = 0;
-
-		do
-		{
+		
 			system("cls");
 			_ShowScreenHeader("Transaction History Menu");
 			cout << "\t[1] Display All Transactions.\n";
@@ -42,46 +88,7 @@ public:
 			cout << "\t[3] Search Transactions by Book ID.\n";
 			cout << "\t[4] Main Menu.\n";
 			cout << "==========================================================\n";
-			cout << "Choose what do you want to do? [1 to 4]? ";
-			choice = clsInputValidate::ReadShortNumberBetween(1, 4);
-
-			switch ((enHistoryMenuOptions)choice)
-			{
-			case eDisplayAll:
-				system("cls");
-				_ShowScreenHeader("All Transactions");
-				cout << "\n";
-				history.displayAll();
-				_GoBackToHistoryMenu();
-				break;
-
-			case eSearchByMember:
-			{
-				system("cls");
-				_ShowScreenHeader("Transactions by Member ID");
-				cout << "\nEnter Member ID: ";
-				int memberId = clsInputValidate::ReadIntNumber();
-				cout << "\n";
-				history.displayByMember(memberId);
-				_GoBackToHistoryMenu();
-				break;
-			}
-
-			case eSearchByBook:
-			{
-				system("cls");
-				_ShowScreenHeader("Transactions by Book ID");
-				cout << "\nEnter Book ID: ";
-				int bookId = clsInputValidate::ReadIntNumber();
-				cout << "\n";
-				history.displayByBook(bookId);
-				_GoBackToHistoryMenu();
-				break;
-			}
-
-			case eMainMenu:
-				break;
-			}
-		} while (choice != eMainMenu);
+			
+			_PerformTransactionHistoryMenue(enTransactionHistoryMenueOptions(_ReadTransactionHistoryMenueOption()));
 	}
 };

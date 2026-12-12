@@ -13,6 +13,21 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\BookManagement">
+      <UniqueIdentifier>{11550cbd-0b31-465f-ad2f-705d907350c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\MemberManagement">
+      <UniqueIdentifier>{b452dc02-2f3c-45ae-94d5-39aa8e2e62e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\BorrowingRequests">
+      <UniqueIdentifier>{04773001-9868-42d7-a2ea-ada099b53be2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\ReturnBooks">
+      <UniqueIdentifier>{da8e5e70-aca3-4ffc-93db-2ebb5011a496}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\TransactionHistory">
+      <UniqueIdentifier>{0fc0ddf0-0bc9-4474-8fd7-73c8e6fe9d5c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Book Club.cpp">
@@ -26,9 +41,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BookList.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="BorrowQueue.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -41,18 +53,6 @@
     <ClInclude Include="TransactionHistory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsBookManagementScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="clsBorrowingRequestsScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="clsDeleteMemberScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="clsDisplayAllMembersScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="clsEndScreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -62,29 +62,107 @@
     <ClInclude Include="clsMainScreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsMemberManagementScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="clsRegisterNewMemberScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="clsReturnBookScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="clsSearchMemberScreen.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="clsSystemStatisticsScreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsTotalMembersScreen.h">
+    <ClInclude Include="Global.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="clsTransactionHistoryScreen.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="BookList.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsAddBookScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsBookManagementScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDisplayAllBooksScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDisplayAllBooksSortedByTittleScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDisplayAvilableBooksScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsPreOrderDisplayOfBooksScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsRemoveBookScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSearchBookByIdScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSearchBookByTitleScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsUpdateBookScreen.h">
+      <Filter>Header Files\BookManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDeleteMemberScreen.h">
+      <Filter>Header Files\MemberManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDisplayAllMembersScreen.h">
+      <Filter>Header Files\MemberManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsMemberManagementScreen.h">
+      <Filter>Header Files\MemberManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsRegisterNewMemberScreen.h">
+      <Filter>Header Files\MemberManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSearchMemberScreen.h">
+      <Filter>Header Files\MemberManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsTotalMembersScreen.h">
+      <Filter>Header Files\MemberManagement</Filter>
     </ClInclude>
     <ClInclude Include="clsUpdateMemberScreen.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\MemberManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsBorrowingRequestsScreen.h">
+      <Filter>Header Files\BorrowingRequests</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSubmitRequestScreen.h">
+      <Filter>Header Files\BorrowingRequests</Filter>
+    </ClInclude>
+    <ClInclude Include="clsProcessNextRequestScreen.h">
+      <Filter>Header Files\BorrowingRequests</Filter>
+    </ClInclude>
+    <ClInclude Include="clsViewNextRequestScreen.h">
+      <Filter>Header Files\BorrowingRequests</Filter>
+    </ClInclude>
+    <ClInclude Include="clsViewPendingRequestsQueue.h">
+      <Filter>Header Files\BorrowingRequests</Filter>
+    </ClInclude>
+    <ClInclude Include="clsReturnBooksScreen.h">
+      <Filter>Header Files\ReturnBooks</Filter>
+    </ClInclude>
+    <ClInclude Include="clsReturnABookScreen.h">
+      <Filter>Header Files\ReturnBooks</Filter>
+    </ClInclude>
+    <ClInclude Include="clsReshelveLatestBookScreen.h">
+      <Filter>Header Files\ReturnBooks</Filter>
+    </ClInclude>
+    <ClInclude Include="clsViewLastReturnedBookScreen.h">
+      <Filter>Header Files\ReturnBooks</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDisplayAllReturnedBooksScreen.h">
+      <Filter>Header Files\ReturnBooks</Filter>
+    </ClInclude>
+    <ClInclude Include="clsTransactionHistoryScreen.h">
+      <Filter>Header Files\TransactionHistory</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDisplayAllTransactionsScreen.h">
+      <Filter>Header Files\TransactionHistory</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSearchTransactionsByMemberIDScreen.h">
+      <Filter>Header Files\TransactionHistory</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSearchTransactionsByBookIDScreen.h">
+      <Filter>Header Files\TransactionHistory</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

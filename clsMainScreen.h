@@ -1,18 +1,15 @@
 #pragma once
 #include <iostream>
 #include "clsInputValidate.h"
-#include "MemberList.h"
-#include "BookList.h"
-#include "BorrowQueue.h"
-#include "ReturnStack.h"
-#include "TransactionHistory.h"
 #include "clsBookManagementScreen.h"
 #include "clsMemberManagementScreen.h"
 #include "clsBorrowingRequestsScreen.h"
-#include "clsReturnBookScreen.h"
+#include "clsReturnBooksScreen.h"
 #include "clsTransactionHistoryScreen.h"
 #include "clsSystemStatisticsScreen.h"
 #include "clsEndScreen.h"
+#include "Global.h"
+
 using namespace std;
 
 class clsMainScreen
@@ -41,8 +38,7 @@ private:
 	}
 
 public:
-	static void ShowMainMenue(MemberList& members, BookList& bookList,
-		BorrowQueue& borrowQueue, ReturnStack& returnStack, TransactionHistory& history)
+	static void ShowMainMenue()
 	{
 		short choice = 0;
 
@@ -67,37 +63,37 @@ public:
 			{
 			case eBookManagement:
 				system("cls");
-				clsBookManagementScreen::ShowBookManegementMenue(bookList, borrowQueue);
+				clsBookManagementScreen::ShowBookManegementMenue();
 				_GoBackToMainMenu();
 				break;
 
 			case eMemberManagement:
 				system("cls");
-				clsMemberManagementScreen::ShowMemberManegementMenue(members, borrowQueue, history);
+				clsMemberManagementScreen::ShowMemberManegementMenue();
 				_GoBackToMainMenu();
 				break;
 
 			case eBorrowingRequests:
 				system("cls");
-				clsBorrowingRequestsScreen::ShowBorrowingRequestsScreen(members, bookList, borrowQueue, history);
+				clsBorrowingRequestsScreen::ShowBorrowingRequestsMenue();
 				_GoBackToMainMenu();
 				break;
 
 			case eReturnBook:
 				system("cls");
-				clsReturnBookScreen::ShowReturnBookScreen(members, bookList, returnStack, history);
+				clsReturnBooksScreen::ShowReturnBooksMenueScreen();
 				_GoBackToMainMenu();
 				break;
 
 			case eTransactionHistory:
 				system("cls");
-				clsTransactionHistoryScreen::ShowTransactionHistoryScreen(history);
+				clsTransactionHistoryScreen::ShowTransactionHistoryMenueScreen();
 				_GoBackToMainMenu();
 				break;
 
 			case eSystemStatistics:
 				system("cls");
-				clsSystemStatisticsScreen::ShowSystemStatisticsScreen(members, bookList, borrowQueue, returnStack, history);
+				clsSystemStatisticsScreen::ShowSystemStatisticsScreen();
 				_GoBackToMainMenu();
 				break;
 

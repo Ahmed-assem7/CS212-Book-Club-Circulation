@@ -1,15 +1,14 @@
 #pragma once
 #include <iostream>
 #include "clsInputValidate.h"
-#include "MemberList.h"
-#include "BorrowQueue.h"
-#include "TransactionHistory.h"
 #include "clsRegisterNewMemberScreen.h"
 #include "clsDeleteMemberScreen.h"
 #include "clsSearchMemberScreen.h"
 #include "clsUpdateMemberScreen.h"
 #include "clsDisplayAllMembersScreen.h"
 #include "clsTotalMembersScreen.h"
+#include "Global.h"
+
 
 using namespace std;
 
@@ -25,21 +24,88 @@ private:
 	{
 		cout << "\n\nPress any key to go back to Member Management Menu...";
 		system("pause>0");
+		ShowMemberManegementMenue();
 	}
 
 	static short _ReadMemberManagementMenueOption()
 	{
+		short choice = 0;
 		cout << "Choose what do you want to do? [1 to 7]? ";
-		return clsInputValidate::ReadShortNumberBetween(1, 7);
+		choice = clsInputValidate::ReadShortNumberBetween(1, 7);
+		return choice;
 	}
 
-public:
-	static void ShowMemberManegementMenue(MemberList& members, BorrowQueue& borrowQueue, TransactionHistory& history)
-	{
-		short choice = 0;
 
-		do
+	static void _PerformMemberManagementMenue(enMemeberManagementMenueOptions MemeberManagementMenueOption)
+	{
+
+		switch (MemeberManagementMenueOption)
 		{
+
+		case enMemeberManagementMenueOptions::eRegisterNewMember:
+		{
+			system("cls");
+			clsRegisterNewMemberScreen::ShowRegisterNewMemberScreen();
+			_GoBackToMemberManagementMenue();
+			break;
+		}
+		case enMemeberManagementMenueOptions::eDeleteMember:
+		{
+			system("cls");
+			clsDeleteMemberScreen::ShowDeleteMemberScreen();
+			_GoBackToMemberManagementMenue();
+			break;
+		}
+
+		case enMemeberManagementMenueOptions::eSearchMember:
+		{
+			system("cls");
+			clsSearchMemberScreen::ShowSearchMemberScreen();
+			_GoBackToMemberManagementMenue();
+			break;
+		}
+
+		case enMemeberManagementMenueOptions::eUpdateMember:
+		{
+			system("cls");
+			clsUpdateMemberScreen::ShowUpdateMemberScreen();
+			_GoBackToMemberManagementMenue();
+			break;
+		}
+
+		case enMemeberManagementMenueOptions::eDisplayAllMembers:
+		{
+			system("cls");
+			clsDisplayAllMembersScreen::ShowDisplayAllMembersScreen();
+			_GoBackToMemberManagementMenue();
+			break;
+		}
+
+		case enMemeberManagementMenueOptions::eShowTotalMembers:
+		{
+			system("cls");
+			clsTotalMembersScreen::ShowTotalMembersScreen();
+			_GoBackToMemberManagementMenue();
+			break;
+		}
+
+		case enMemeberManagementMenueOptions::eMainMenue:
+		{
+
+
+		}
+
+		}
+
+	}
+
+
+public:
+	static void ShowMemberManegementMenue()
+	{
+		
+
+		
 			system("cls");
 			cout << "==========================================================\n";
 			cout << "\t\tMember Management Menu\n";
@@ -53,49 +119,6 @@ public:
 			cout << "\t[7] Main Menu.\n";
 			cout << "==========================================================\n";
 
-			choice = _ReadMemberManagementMenueOption();
-
-			switch ((enMemeberManagementMenueOptions)choice)
-			{
-			case eRegisterNewMember:
-				system("cls");
-				clsRegisterNewMemberScreen::ShowRegisterNewMemberScreen(members);
-				_GoBackToMemberManagementMenue();
-				break;
-
-			case eDeleteMember:
-				system("cls");
-				clsDeleteMemberScreen::ShowDeleteMemberScreen(members, borrowQueue, history);
-				_GoBackToMemberManagementMenue();
-				break;
-
-			case eSearchMember:
-				system("cls");
-				clsSearchMemberScreen::ShowSearchMemberScreen(members);
-				_GoBackToMemberManagementMenue();
-				break;
-
-			case eUpdateMember:
-				system("cls");
-				clsUpdateMemberScreen::ShowUpdateMemberScreen(members);
-				_GoBackToMemberManagementMenue();
-				break;
-
-			case eDisplayAllMembers:
-				system("cls");
-				clsDisplayAllMembersScreen::ShowDisplayAllMembersScreen(members);
-				_GoBackToMemberManagementMenue();
-				break;
-
-			case eShowTotalMembers:
-				system("cls");
-				clsTotalMembersScreen::ShowTotalMembersScreen(members);
-				_GoBackToMemberManagementMenue();
-				break;
-
-			case eMainMenue:
-				break;
-			}
-		} while (choice != eMainMenue);
+			_PerformMemberManagementMenue((enMemeberManagementMenueOptions)_ReadMemberManagementMenueOption());
 	}
 };

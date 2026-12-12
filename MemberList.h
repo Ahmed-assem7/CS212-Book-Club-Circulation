@@ -1,12 +1,13 @@
-#ifndef MEMBERLIST_H
-#define MEMBERLIST_H
+#pragma once
+
 
 #include <string>
+using namespace std;
 
 struct Member {
     int id;
-    std::string name;
-    std::string phone;
+    string name;
+    string phone;
 };
 
 class MemberList {
@@ -36,4 +37,3 @@ public:
     void saveToFile();
 };
 
-#endif

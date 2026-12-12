@@ -1,17 +1,13 @@
 #pragma once
 #include <iostream>
-#include "MemberList.h"
-#include "BookList.h"
-#include "BorrowQueue.h"
-#include "ReturnStack.h"
-#include "TransactionHistory.h"
+#include "Global.h"
+
 using namespace std;
 
 class clsSystemStatisticsScreen
 {
 public:
-	static void ShowSystemStatisticsScreen(MemberList& members, BookList& bookList,
-		BorrowQueue& borrowQueue, ReturnStack& returnStack, TransactionHistory& history)
+	static void ShowSystemStatisticsScreen()
 	{
 		cout << "==========================================================\n";
 		cout << "\t\tSystem Statistics Screen\n";

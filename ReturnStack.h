@@ -3,177 +3,216 @@
 #include <string>
 #include <fstream>
 #include <sstream>
+
 using namespace std;
 
 struct ReturnedBookRecord
 {
-	int memberId;
-	int bookId;
-	string bookTitle;
-	string returnDate;
+    int memberId;
+    int bookId;
+    string bookTitle;
+    string returnDate;
 };
 
 class ReturnStack
 {
 private:
-	struct Node
-	{
-		ReturnedBookRecord data;
-		Node* next;
 
-		Node(ReturnedBookRecord r) : data(r), next(nullptr) {}
-	};
+    static const int MAX_SIZE = 1000;
 
-	Node* topNode;
-	int count;
+    ReturnedBookRecord S[MAX_SIZE];
 
-	void pushNode(const ReturnedBookRecord& rec)
-	{
-		Node* newNode = new Node(rec);
-		newNode->next = topNode;
-		topNode = newNode;
-		count++;
-	}
-
-	void saveBottomToTop(Node* node, ofstream& file) const
-	{
-		if (node == nullptr)
-			return;
-
-		saveBottomToTop(node->next, file);
-		file << node->data.memberId << "|"
-			 << node->data.bookId << "|"
-			 << node->data.bookTitle << "|"
-			 << node->data.returnDate << "|\n";
-	}
+    int topIndex;
+    int count;
 
 public:
-	ReturnStack() : topNode(nullptr), count(0)
-	{
-		loadFromFile();
-	}
 
-	~ReturnStack()
-	{
-		clear();
-	}
+    ReturnStack()
+    {
+        topIndex = -1;
+        count = 0;
 
-	void push(int memberId, int bookId, const string& bookTitle, const string& date)
-	{
-		ReturnedBookRecord rec{ memberId, bookId, bookTitle, date };
-		pushNode(rec);
-		saveToFile();
-	}
+        loadFromFile();
+    }
 
-	bool pop(ReturnedBookRecord& outRecord)
-	{
-		if (isEmpty())
-			return false;
+    
+    bool push(int memberId, int bookId, const string& bookTitle, const string& date)
+    {
+        if (isFull())
+        {
+            cout << "Return Stack is Full!\n";
+            return false;
+        }
 
-		Node* temp = topNode;
-		outRecord = temp->data;
-		topNode = topNode->next;
-		delete temp;
-		count--;
-		saveToFile();
-		return true;
-	}
+        ReturnedBookRecord rec;
 
-	bool peek(ReturnedBookRecord& outRecord) const
-	{
-		if (isEmpty())
-			return false;
+        rec.memberId = memberId;
+        rec.bookId = bookId;
+        rec.bookTitle = bookTitle;
+        rec.returnDate = date;
 
-		outRecord = topNode->data;
-		return true;
-	}
+        topIndex++;
 
-	bool isEmpty() const { return topNode == nullptr; }
-	int size() const { return count; }
+        S[topIndex] = rec;
 
-	void displayAll() const
-	{
-		if (isEmpty())
-		{
-			cout << "Return stack is empty (no books waiting to be reshelved).\n";
-			return;
-		}
+        count++;
 
-		cout << "Return Stack (Top -> Bottom):\n";
-		cout << "----------------------------------------------------------\n";
-		Node* curr = topNode;
-		int pos = 1;
-		while (curr != nullptr)
-		{
-			cout << "[" << pos++ << "] Book ID: " << curr->data.bookId
-				 << " | Title: " << curr->data.bookTitle
-				 << " | Returned by Member: " << curr->data.memberId
-				 << " | Date: " << curr->data.returnDate << "\n";
-			curr = curr->next;
-		}
-		cout << "----------------------------------------------------------\n";
-	}
+        saveToFile();
 
-	void clear()
-	{
-		while (topNode != nullptr)
-		{
-			Node* temp = topNode;
-			topNode = topNode->next;
-			delete temp;
-		}
-		count = 0;
-	}
+        return true;
+    }
 
-	void loadFromFile()
-	{
-		ifstream file("Returns.txt");
-		if (!file.is_open())
-			return;
+   
+    bool pop(ReturnedBookRecord& outRecord)
+    {
+        if (isEmpty())
+            return false;
 
-		string line;
-		while (getline(file, line))
-		{
-			if (line.empty())
-				continue;
+        outRecord = S[topIndex];
 
-			stringstream ss(line);
-			string memberIdStr, bookIdStr, title, date;
+        topIndex--;
 
-			getline(ss, memberIdStr, '|');
-			getline(ss, bookIdStr, '|');
-			getline(ss, title, '|');
-			getline(ss, date, '|');
+        count--;
 
-			if (memberIdStr.empty() || bookIdStr.empty())
-				continue;
+        saveToFile();
 
-			try
-			{
-				ReturnedBookRecord rec;
-				rec.memberId = stoi(memberIdStr);
-				rec.bookId = stoi(bookIdStr);
-				rec.bookTitle = title.empty() ? "Unknown" : title;
-				rec.returnDate = date.empty() ? "N/A" : date;
+        return true;
+    }
 
-				pushNode(rec);
-			}
-			catch (...)
-			{
-				continue;
-			}
-		}
+   
+    bool peek(ReturnedBookRecord& outRecord) 
+    {
+        if (isEmpty())
+            return false;
 
-		file.close();
-	}
+        outRecord = S[topIndex];
 
-	void saveToFile() const
-	{
-		ofstream file("Returns.txt");
-		if (!file.is_open())
-			return;
+        return true;
+    }
 
-		saveBottomToTop(topNode, file);
-		file.close();
-	}
+    bool isEmpty() 
+    {
+        return topIndex == -1;
+    }
+
+    
+    bool isFull() 
+    {
+        return topIndex == MAX_SIZE - 1;
+    }
+
+  
+    int size() 
+    {
+        return count;
+    }
+
+    
+    void displayAll() 
+    {
+        if (isEmpty())
+        {
+            cout << "Return stack is empty (no books waiting to be reshelved).\n";
+            return;
+        }
+
+        cout << "Return Stack (Top -> Bottom):\n";
+
+        cout << "----------------------------------------------------------\n";
+
+        int pos = 1;
+
+        for (int i = topIndex; i >= 0; i--)
+        {
+            cout << "[" << pos++ << "] Book ID: " << S[i].bookId
+                << " | Title: " << S[i].bookTitle
+                << " | Returned by Member: " << S[i].memberId
+                << " | Date: " << S[i].returnDate << "\n";
+        }
+
+        cout << "----------------------------------------------------------\n";
+    }
+
+    
+    void clear()
+    {
+        topIndex = -1;
+        count = 0;
+    }
+
+    
+    void loadFromFile()
+    {
+        ifstream file("Returns.txt");
+
+        if (!file.is_open())
+            return;
+
+        string line;
+
+        while (getline(file, line))
+        {
+            if (line.empty())
+                continue;
+
+            stringstream ss(line);
+
+            string memberIdStr, bookIdStr, title, date;
+
+            getline(ss, memberIdStr, '|');
+            getline(ss, bookIdStr, '|');
+            getline(ss, title, '|');
+            getline(ss, date, '|');
+
+            if (memberIdStr.empty() || bookIdStr.empty())
+                continue;
+
+            try
+            {
+                if (isFull())
+                    break;
+
+                ReturnedBookRecord rec;
+
+                rec.memberId = stoi(memberIdStr);
+                rec.bookId = stoi(bookIdStr);
+
+                rec.bookTitle = title.empty() ? "Unknown" : title;
+
+                rec.returnDate = date.empty() ? "N/A" : date;
+
+                topIndex++;
+
+                S[topIndex] = rec;
+
+                count++;
+            }
+            catch (...)
+            {
+                continue;
+            }
+        }
+
+        file.close();
+    }
+
+    
+    void saveToFile() 
+    {
+        ofstream file("Returns.txt");
+
+        if (!file.is_open())
+            return;
+
+        // Save from Bottom to Top
+        for (int i = 0; i <= topIndex; i++)
+        {
+            file << S[i].memberId << "|"
+                << S[i].bookId << "|"
+                << S[i].bookTitle << "|"
+                << S[i].returnDate << "|\n";
+        }
+
+        file.close();
+    }
 };

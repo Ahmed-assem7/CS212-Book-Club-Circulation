@@ -3,224 +3,275 @@
 #include <string>
 #include <fstream>
 #include <sstream>
+
+
 using namespace std;
+
 
 struct BorrowRequest
 {
-	int requestId;
-	int memberId;
-	int bookId;
-	string requestDate;
+    int requestId;
+    int memberId;
+    int bookId;
+    string requestDate;
 };
 
 class BorrowQueue
 {
 private:
-	struct Node
-	{
-		BorrowRequest data;
-		Node* next;
 
-		Node(BorrowRequest r) : data(r), next(nullptr) {}
-	};
+    static const int MAX_SIZE = 1000;
 
-	Node* frontNode;
-	Node* rearNode;
-	int count;
-	int nextRequestId;
+    BorrowRequest Q[MAX_SIZE];
 
-	void appendNode(const BorrowRequest& req)
-	{
-		Node* newNode = new Node(req);
-		if (rearNode == nullptr)
-		{
-			frontNode = rearNode = newNode;
-		}
-		else
-		{
-			rearNode->next = newNode;
-			rearNode = newNode;
-		}
-		count++;
-	}
+    int frontIndex;
+    int rearIndex;
+    int count;
+
+    int nextRequestId;
 
 public:
-	BorrowQueue() : frontNode(nullptr), rearNode(nullptr), count(0), nextRequestId(1)
-	{
-		loadFromFile();
-	}
 
-	~BorrowQueue()
-	{
-		clear();
-	}
+    BorrowQueue()
+    {
+        frontIndex = 0;
+        rearIndex = -1;
+        count = 0;
+        nextRequestId = 1;
 
-	void enqueue(int memberId, int bookId, const string& date)
-	{
-		BorrowRequest req{ nextRequestId++, memberId, bookId, date };
-		appendNode(req);
-		saveToFile();
-	}
+        loadFromFile();
+    }
 
-	bool dequeue(BorrowRequest& outRequest)
-	{
-		if (isEmpty())
-			return false;
+    
+    bool enqueue(int memberId, int bookId, const string& date)
+    {
+        if (isFull())
+        {
+            cout << "Borrowing Queue is Full!\n";
+            return false;
+        }
 
-		Node* temp = frontNode;
-		outRequest = temp->data;
-		frontNode = frontNode->next;
+        rearIndex = (rearIndex + 1) % MAX_SIZE;
 
-		if (frontNode == nullptr)
-			rearNode = nullptr;
+        Q[rearIndex].requestId = nextRequestId++;
+        Q[rearIndex].memberId = memberId;
+        Q[rearIndex].bookId = bookId;
+        Q[rearIndex].requestDate = date;
 
-		delete temp;
-		count--;
-		saveToFile();
-		return true;
-	}
+        count++;
 
-	bool front(BorrowRequest& outRequest) const
-	{
-		if (isEmpty())
-			return false;
+        saveToFile();
 
-		outRequest = frontNode->data;
-		return true;
-	}
+        return true;
+    }
 
-	bool hasPendingRequest(int memberId, int bookId) const
-	{
-		Node* curr = frontNode;
-		while (curr != nullptr)
-		{
-			if (curr->data.memberId == memberId && curr->data.bookId == bookId)
-				return true;
-			curr = curr->next;
-		}
-		return false;
-	}
+   
+    bool dequeue(BorrowRequest& outRequest)
+    {
+        if (isEmpty())
+            return false;
 
-	bool hasPendingRequestForMember(int memberId) const
-	{
-		Node* curr = frontNode;
-		while (curr != nullptr)
-		{
-			if (curr->data.memberId == memberId)
-				return true;
-			curr = curr->next;
-		}
-		return false;
-	}
+        outRequest = Q[frontIndex];
 
-	bool hasPendingRequestForBook(int bookId) const
-	{
-		Node* curr = frontNode;
-		while (curr != nullptr)
-		{
-			if (curr->data.bookId == bookId)
-				return true;
-			curr = curr->next;
-		}
-		return false;
-	}
+        frontIndex = (frontIndex + 1) % MAX_SIZE;
 
-	bool isEmpty() const { return frontNode == nullptr; }
-	int size() const { return count; }
+        count--;
 
-	void displayAll() const
-	{
-		if (isEmpty())
-		{
-			cout << "No pending borrowing requests.\n";
-			return;
-		}
+        if (count == 0)
+        {
+            frontIndex = 0;
+            rearIndex = -1;
+        }
 
-		cout << "----------------------------------------------------------\n";
-		Node* curr = frontNode;
-		while (curr != nullptr)
-		{
-			cout << "Req #" << curr->data.requestId
-				 << " | Member ID: " << curr->data.memberId
-				 << " | Book ID: " << curr->data.bookId
-				 << " | Date: " << curr->data.requestDate << "\n";
-			curr = curr->next;
-		}
-		cout << "----------------------------------------------------------\n";
-	}
+        saveToFile();
 
-	void clear()
-	{
-		while (frontNode != nullptr)
-		{
-			Node* temp = frontNode;
-			frontNode = frontNode->next;
-			delete temp;
-		}
-		rearNode = nullptr;
-		count = 0;
-	}
+        return true;
+    }
 
-	void loadFromFile()
-	{
-		ifstream file("Requests.txt");
-		if (!file.is_open())
-			return;
+   
+    bool front(BorrowRequest& outRequest) 
+    {
+        if (isEmpty())
+            return false;
 
-		string line;
-		while (getline(file, line))
-		{
-			if (line.empty())
-				continue;
+        outRequest = Q[frontIndex];
 
-			stringstream ss(line);
-			string reqIdStr, memberIdStr, bookIdStr, date;
+        return true;
+    }
 
-			getline(ss, reqIdStr, '|');
-			getline(ss, memberIdStr, '|');
-			getline(ss, bookIdStr, '|');
-			getline(ss, date, '|');
+    
+    bool hasPendingRequest(int memberId, int bookId) 
+    {
+        for (int i = 0; i < count; i++)
+        {
+            int index = (frontIndex + i) % MAX_SIZE;
 
-			if (reqIdStr.empty() || memberIdStr.empty() || bookIdStr.empty())
-				continue;
+            if (Q[index].memberId == memberId &&
+                Q[index].bookId == bookId)
+            {
+                return true;
+            }
+        }
 
-			try
-			{
-				BorrowRequest req;
-				req.requestId = stoi(reqIdStr);
-				req.memberId = stoi(memberIdStr);
-				req.bookId = stoi(bookIdStr);
-				req.requestDate = date.empty() ? "N/A" : date;
+        return false;
+    }
 
-				appendNode(req);
-				if (req.requestId >= nextRequestId)
-					nextRequestId = req.requestId + 1;
-			}
-			catch (...)
-			{
-				continue;
-			}
-		}
+    
+    bool hasPendingRequestForMember(int memberId) 
+    {
+        for (int i = 0; i < count; i++)
+        {
+            int index = (frontIndex + i) % MAX_SIZE;
 
-		file.close();
-	}
+            if (Q[index].memberId == memberId)
+                return true;
+        }
 
-	void saveToFile() const
-	{
-		ofstream file("Requests.txt");
-		if (!file.is_open())
-			return;
+        return false;
+    }
 
-		Node* curr = frontNode;
-		while (curr != nullptr)
-		{
-			file << curr->data.requestId << "|"
-				 << curr->data.memberId << "|"
-				 << curr->data.bookId << "|"
-				 << curr->data.requestDate << "|\n";
-			curr = curr->next;
-		}
+    
+    bool hasPendingRequestForBook(int bookId) 
+    {
+        for (int i = 0; i < count; i++)
+        {
+            int index = (frontIndex + i) % MAX_SIZE;
 
-		file.close();
-	}
+            if (Q[index].bookId == bookId)
+                return true;
+        }
+
+        return false;
+    }
+
+    
+    bool isEmpty() 
+    {
+        return count == 0;
+    }
+
+    
+    bool isFull() 
+    {
+        return count == MAX_SIZE;
+    }
+
+    int size() 
+    {
+        return count;
+    }
+
+    
+    void displayAll() 
+    {
+        if (isEmpty())
+        {
+            cout << "No pending borrowing requests.\n";
+            return;
+        }
+
+        cout << "----------------------------------------------------------\n";
+
+        for (int i = 0; i < count; i++)
+        {
+            int index = (frontIndex + i) % MAX_SIZE;
+
+            cout << "Req #" << Q[index].requestId
+                << " | Member ID: " << Q[index].memberId
+                << " | Book ID: " << Q[index].bookId
+                << " | Date: " << Q[index].requestDate << "\n";
+        }
+
+        cout << "----------------------------------------------------------\n";
+    }
+
+    
+    void clear()
+    {
+        frontIndex = 0;
+        rearIndex = -1;
+        count = 0;
+    }
+
+    
+    void loadFromFile()
+    {
+        ifstream file("Requests.txt");
+
+        if (!file.is_open())
+            return;
+
+        string line;
+
+        while (getline(file, line))
+        {
+            if (line.empty())
+                continue;
+
+            stringstream ss(line);
+
+            string reqIdStr, memberIdStr, bookIdStr, date;
+
+            getline(ss, reqIdStr, '|');
+            getline(ss, memberIdStr, '|');
+            getline(ss, bookIdStr, '|');
+            getline(ss, date, '|');
+
+            if (reqIdStr.empty() ||
+                memberIdStr.empty() ||
+                bookIdStr.empty())
+            {
+                continue;
+            }
+
+            try
+            {
+                if (isFull())
+                    break;
+
+                BorrowRequest req;
+
+                req.requestId = stoi(reqIdStr);
+                req.memberId = stoi(memberIdStr);
+                req.bookId = stoi(bookIdStr);
+                req.requestDate = date.empty() ? "N/A" : date;
+
+                rearIndex = (rearIndex + 1) % MAX_SIZE;
+
+                Q[rearIndex] = req;
+
+                count++;
+
+                if (req.requestId >= nextRequestId)
+                    nextRequestId = req.requestId + 1;
+            }
+            catch (...)
+            {
+                continue;
+            }
+        }
+
+        file.close();
+    }
+
+    
+    void saveToFile() const
+    {
+        ofstream file("Requests.txt");
+
+        if (!file.is_open())
+            return;
+
+        for (int i = 0; i < count; i++)
+        {
+            int index = (frontIndex + i) % MAX_SIZE;
+
+            file << Q[index].requestId << "|"
+                << Q[index].memberId << "|"
+                << Q[index].bookId << "|"
+                << Q[index].requestDate << "|\n";
+        }
+
+        file.close();
+    }
 };

@@ -1,14 +1,59 @@
 #pragma once
 #include <iostream>
 #include "clsInputValidate.h"
-#include "MemberList.h"
+#include "Global.h"
+
 
 using namespace std;
 
 class clsRegisterNewMemberScreen
 {
+
+private :
+
+	static int _ReadMemberID()
+	{
+		Member m;
+
+		cout << "\nEnter Member ID: ";
+		m.id = clsInputValidate::ReadPositiveIntNumber();
+
+		while (members.searchMember(m.id) != nullptr)
+		{
+			cout << "This ID is already exists. Please enter another ID: ";
+			m.id = clsInputValidate::ReadPositiveIntNumber();
+		}
+
+		return m.id;
+	}
+
+	static string _ReadMemberName()
+	{
+		Member m;
+		cout << "Enter Member Name: ";
+		m.name = clsInputValidate::ReadString();
+		return m.name;
+	}
+
+	static string _ReadMemberPhone()
+	{
+		Member m;
+		cout << "Enter Member Phone: ";
+		m.phone = clsInputValidate::ReadString();
+		return m.phone;
+	}
+
+
+	static bool _AddMoreOrNot()
+	{
+		bool addMore = true;
+		cout << "\nDo you want to add another member? (y/n): ";
+		addMore = clsInputValidate::ReadYesNo();
+		return addMore;
+	}
+
 public:
-	static void ShowRegisterNewMemberScreen(MemberList& members)
+	static void ShowRegisterNewMemberScreen()
 	{
 		bool addMore = true;
 
@@ -20,20 +65,11 @@ public:
 
 			Member m;
 
-			cout << "\nEnter Member ID: ";
-			m.id = clsInputValidate::ReadPositiveIntNumber();
+			m.id = _ReadMemberID();
+			m.name = _ReadMemberName();
+			m.phone = _ReadMemberPhone();
 
-			while (members.searchMember(m.id) != nullptr)
-			{
-				cout << "This ID already exists. Please enter another ID: ";
-				m.id = clsInputValidate::ReadPositiveIntNumber();
-			}
-
-			cout << "Enter Member Name: ";
-			m.name = clsInputValidate::ReadString();
-
-			cout << "Enter Member Phone: ";
-			m.phone = clsInputValidate::ReadString();
+			
 
 			if (members.addMember(m))
 			{
@@ -45,8 +81,7 @@ public:
 				cout << "\nFailed to register member.\n";
 			}
 
-			cout << "\nDo you want to add another member? (y/n): ";
-			addMore = clsInputValidate::ReadYesNo();
+			addMore = _AddMoreOrNot();
 
 		} while (addMore);
 	}
