@@ -102,21 +102,18 @@ public :
 
 			if (!_IsAvailableBook(book, req))
 				return;
-			
 
+			borrowQueue.dequeue(req);
+			string today = clsInputValidate::GetCurrentDate();
+			bookList.setBookAvailability(req.bookId, false);
+			history.addTransaction(req.memberId, req.bookId, "BORROW", today);
 
-				borrowQueue.dequeue(req);
-				string today = clsInputValidate::GetCurrentDate();
-				bookList.setBookAvailability(req.bookId, false);
-				history.addTransaction(req.memberId, req.bookId, "BORROW", today);
+			cout << "\nRequest #" << req.requestId << " approved successfully.\n";
 
-				cout << "\nRequest #" << req.requestId << " approved successfully.\n";
+			_PrintRequestDetailes(member, book, today);
 
-				_PrintRequestDetailes(member, book, today);
-			
 			processNext = _ProcessNextOrNot();
 
 		} while (processNext);
 	}
 };
-
